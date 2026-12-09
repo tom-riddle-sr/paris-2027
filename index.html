@@ -782,14 +782,23 @@ const TRIP_DATA = {
 
   hotels: [
     {
-      name: "巴黎住宿（地址：1 Rue du Commandant Schloesing）",
-      url: "",
-      address: "1 Rue du Commandant Schloesing, Paris, Île-de-France 75016",
-      coords: [48.8617249, 2.2846998], // Nominatim geocoding 查證，16區La Muette/Trocadéro一帶，靠近艾菲爾鐵塔
+      name: "蒙帕納斯單間公寓（Airbnb）",
+      url: "https://www.airbnb.com.tw/rooms/1191863364742173914",
+      address: "41 Boulevard du Montparnasse, 75006 Paris",
+      // 座標：法國官方地址庫 BAN 與 Nominatim 同點（48.84487, 2.32152）；BAN 郵遞區號 75006（OSM 標 75015，兩區交界），距 Montparnasse–Bienvenüe 地鐵站直線約 260 公尺
+      coords: [48.844874, 2.321522],
       checkIn: "2027-02-03", checkOut: "2027-02-13",
+      checkInTime: "16:00 後", checkOutTime: "11:00 前",
+      specs: "整套公寓 15㎡・2 樓有電梯・1 張小型雙人床・1 衛浴（含按摩浴缸）・空調・廚房・Wi-Fi・可寄放行李（房東 Laurie，評分 4.79／120 則）",
+      access: [
+        "CDG：RER B 到 Denfert-Rochereau（約 40–50 分）→ 地鐵 4 號線（往 Porte de Clignancourt）3 站到 Montparnasse–Bienvenüe → 步行約 5 分鐘",
+        "也可 RER B 到 Gare du Nord 轉地鐵 4 號線直達 Montparnasse–Bienvenüe，但車站轉乘動線較長；Montparnasse–Bienvenüe 有 4／6／12／13 號線"
+      ],
       tips: [
-        "門牌查無對應的連鎖飯店名稱，很可能是公寓式住宿（Airbnb／服務式公寓），而非飯店",
-        "若為公寓式住宿，入住方式／鑰匙領取請依訂房平台（Airbnb／Booking 等）指示辦理，不一定有櫃台"
+        "密碼鎖自助入住：每筆訂單都必須在 Airbnb 線上提交有效身分證件、完成線上入住流程，才會收到公寓門禁密碼；沒完成可能被拒絕進入且無法退款",
+        "2/3 早上抵達：行李最早 11:15 起可寄放（視情況，不保證），公寓 16:00 才準備好、在那之前不能使用浴室；前一位房客也可能把行李留在公寓",
+        "房東提醒：地鐵經過會有輕微振動；有房客反映夜晚偏冷，可向房東要額外的插電暖氣",
+        "取消政策：24 小時內可免費取消，1/27 前取消可拿回部分退款"
       ]
       /* 訂房編號屬敏感資訊，已移入 secure 加密區（hotelBookingRefs） */
     }
@@ -807,10 +816,11 @@ const TRIP_DATA = {
   ],
 
   /* ============================================================
-     住宿周邊機能：藥局／超市／警局／消防局
-     - 座標皆為 Nominatim geocoding 查證值，distKmTo() 於渲染時即時算直線距離估算步行時間
-     - 警局採 service-public.gouv.fr 官方名錄（Commissariat de police de Paris 16e arrondissement），其餘目錄網站列出的不同地址不採用
-     - 消防局無單一官方來源可直接確認門牌，見 fire[0].note 的查證過程與保留的不確定性
+     住宿周邊機能：藥局／超市／警局／消防局（以 41 Boulevard du Montparnasse 為中心）
+     - 座標優先用法國官方地址庫 BAN geocoding，distKmTo() 於渲染時即時算直線距離估算步行時間
+     - 警局：service-public.gouv.fr 官方名錄只列 6e 的 78 rue Bonaparte（頁面營業時間自相矛盾）；
+       另列 OSM 標示的 14e 全天警局，兩者皆 uncertain
+     - 消防局無官方門牌可直接確認，見 fire[0].note；營業時間多為 OSM／目錄來源，皆標註請以現場為準
      ============================================================ */
   nearby: {
     emergency: [
@@ -820,23 +830,39 @@ const TRIP_DATA = {
       { num: "18", label: "消防 Pompiers" }
     ],
     pharmacies: [
-      { name: "Pharmacie Franklin", address: "8 Rue de Passy, 75016 Paris", coords: [48.8584527, 2.2836828], hours: "約週一至五 9:00–20:00、週六 9:30–19:30，週日公休（各目錄網站時段略有出入，建議去電 01 42 88 22 32 確認）" },
-      { name: "Pharmacie du Trocadéro", address: "106 Avenue Kléber, 75116 Paris", coords: [48.8650763, 2.2884537], hours: "約週一至五 8:30–20:00、週六 9:30–20:00，週日多公休（來源時段不一致，建議去電 01 47 27 84 60 確認）" }
+      { name: "Pharmacie Necker", address: "38 Boulevard du Montparnasse, 75015 Paris", coords: [48.845121, 2.31955], hours: "約週一至五 8:30–20:00、週六 9:00–19:00，週日公休（目錄網站時段略有出入，建議去電 01 42 22 31 15 確認）" },
+      { name: "Aprium Pharmacie Montparnasse", address: "1 Rue d'Odessa, 75014 Paris", coords: [48.843182, 2.324402], hours: "OpenStreetMap 標示每日 8:00–21:00，未找到第二來源佐證，建議去電 01 43 20 70 22 確認" }
     ],
     supermarkets: [
-      { name: "Monoprix Passy Plaza", address: "53 Rue de Passy, 75016 Paris", coords: [48.8576089, 2.2796377], hours: "約週一至六 9:00–21:00，週日多公休或縮短營業（各來源時段不一致，以店內公告為準）" }
+      { name: "Carrefour City", address: "115 Rue de Vaugirard, 75015 Paris", coords: [48.8446678, 2.319209], hours: "OpenStreetMap 標示週一至六 7:00–22:00、週日 9:00–13:00（單一來源，以店內公告為準）" },
+      { name: "Monoprix Montparnasse（大型店）", address: "31 Rue du Départ, 75014 Paris", coords: [48.841397, 2.322189], hours: "約 9:00–21:00（各來源不一致：另有目錄標示每日 8:00–23:40，週日是否營業請以現場為準；電話 01 43 20 69 30）" }
     ],
     police: [
-      { name: "Commissariat de police de Paris 16e arrondissement", address: "62 Avenue Mozart, 75016 Paris", coords: [48.8543409, 2.2690232], hours: "24 小時運作（service-public.gouv.fr 官方名錄資料）" }
+      {
+        name: "Commissariat de police／Poste de plaintes Paris 6e（官方名錄）",
+        address: "78 Rue Bonaparte, 75006 Paris",
+        coords: [48.850537, 2.332611],
+        hours: "官方名錄頁面同時寫「週一至週日 9:00–19:00」與「24 小時」，互相矛盾，請勿假設全天候",
+        uncertain: true,
+        note: "此址是 service-public.gouv.fr 官方名錄對第 6 區警局（Poste de plaintes，電話 34 30）的唯一登載，其他目錄多稱此處為 Centre de police Saint-Sulpice、第 5／6 區中央警局則在 4 Rue de la Montagne Sainte-Geneviève（5e，24 小時，距住宿較遠，僅目錄與 OSM 佐證）。蒙帕納斯大道 41 號位於 6e／15e 交界，確切由哪個警局管轄未能確認。有急事請直接撥 17 或 112。"
+      },
+      {
+        name: "Commissariat de police de Paris 14e（較近的全天警局）",
+        address: "114-116 Avenue du Maine, 75014 Paris",
+        coords: [48.836198, 2.323203],
+        hours: "24 小時（OpenStreetMap 標示，未取得官方名錄佐證）",
+        uncertain: true,
+        note: "距離比 6e 警局近，但僅有 OpenStreetMap 與目錄網站佐證，也不確定是否負責住宿所在街區；前往前建議先電話確認，或直接撥 17。"
+      }
     ],
     fire: [
       {
-        name: "Centre de secours Dauphine（巴黎消防隊 16 區分隊）",
-        address: "8 Rue Mesnil, 75016 Paris",
-        coords: [48.8685555, 2.2841375],
+        name: "Centre de secours Colombier（巴黎消防隊 BSPP）",
+        address: "11 Rue du Vieux Colombier, 75006 Paris",
+        coords: [48.851385, 2.331543],
         hours: "消防隊通常 24 小時值勤（確切對外服務時段未查得官方公告）",
         uncertain: true,
-        note: "地址來源未能從單一官方管道（如 BSPP 官網）直接確認：此處依歷史建築資料交叉比對採信——該址由建築師 Robert Mallet-Stevens 於1935–37年興建、列為法國歷史古蹟（monument historique），資料顯示目前仍實際作為消防分隊使用。另有目錄網站列出 4 Rue François Millet 作為消防局地址，但查無官方佐證、且距住宿較遠，故不採用。如遇真正緊急狀況，請優先撥打 18 或 112，或自行查詢巴黎消防隊（BSPP）官方網站／電話確認最新地址。"
+        note: "未能從 BSPP 官網取得官方門牌佐證：此處依 OpenStreetMap（營運單位標示 BSPP）、目錄網站列為第 6 區 Centre de Secours Colombier 及活動報導提及該址交叉採信，是查到的最近 BSPP 消防站之一，但無法確認它是否負責住宿所在街區的出勤。另有 Centre de secours Plaisance（45 Avenue Villemain, 14e，約 1.5 公里，僅 OSM 來源）。真正緊急狀況請直接撥 18 或 112，不要自行前往消防隊；最新地址請查 BSPP 官網。"
       }
     ]
   },
@@ -910,14 +936,16 @@ const TRIP_DATA = {
         { name: "凡爾賽宮 Passport 票（2/7）", note: "含宮殿＋花園＋特里亞農；週一休館（2/7 為週日可入場，人多請早）", deadline: "2027-01-20" },
         { name: "奧賽博物館門票（2/5）", note: "官網預售免排隊；週一休館（2/5 為週五可入場）", deadline: "2027-01-25" },
         { name: "艾菲爾鐵塔登塔票（2/8）", note: "官網約提前 2 個月開賣，熱門時段秒殺", deadline: "2026-12-10" },
-        { name: "聖禮拜堂門票（2/3 下午）", note: "時段票，與巴黎古監獄有聯票可比價", deadline: "2027-01-25" }
+        { name: "聖禮拜堂門票（2/3 下午）", note: "時段票，建議訂 13:45 前後場次；與巴黎古監獄有聯票可比價", deadline: "2027-01-25" }
       ]
     },
     {
       category: "要提前預約的",
       items: [
         { name: "巴黎聖母院入場預約（2/3 中午）", note: "免費但建議 App 預約時段免排隊", deadline: "2027-02-01" },
-        { name: "地鐵票規劃：Navigo Easy 或週票", note: "行程幾乎每天搭 Metro／RER（含凡爾賽 RER C、機場 RER B），週票以週一起算可試算", deadline: "2027-01-30" }
+        { name: "地鐵票規劃：Navigo Easy 或週票", note: "行程幾乎每天搭 Metro／RER（含凡爾賽 RER C、機場 RER B），週票以週一起算可試算", deadline: "2027-01-30" },
+        { name: "完成 Airbnb 線上入住身分驗證（取得門禁密碼）", note: "每筆訂單都必須在線上提交有效身分證件並完成入住流程，才會收到公寓門禁密碼；沒完成可能被拒絕入住且無法退款。建議出發前一週確認完成", deadline: "2027-01-27" },
+        { name: "傳訊息給房東確認 2/3 行李寄放時間", note: "2/3 早上 07:10 落地，房東最早 11:15 起可寄放行李（視情況、不保證），公寓 16:00 才能進去。請出發前一週先傳訊息確認", deadline: "2027-01-26" }
       ]
     },
     {
@@ -935,32 +963,37 @@ const TRIP_DATA = {
   days: [
     {
       date: "2027-02-03",
-      theme: "4區｜西堤島＋聖路易島（建議 10:30 出發）",
+      theme: "4區｜西堤島＋聖路易島（先吃早午餐、放行李，約 11:45 出發）",
       spots: [
         {
           name: "巴黎聖母院",
           url: "https://www.notredamedeparis.fr/",
           mapQuery: "Cathédrale Notre-Dame de Paris",
-          stay: "11:30–13:00",
+          stay: "12:00–13:30",
           coords: [48.853, 2.3499],
           images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Cath%C3%A9drale_Notre-Dame_de_Paris%2C_20_March_2014.jpg/960px-Cath%C3%A9drale_Notre-Dame_de_Paris%2C_20_March_2014.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Paris%2C_Notre_Dame_--_2014_--_1477.jpg/960px-Paris%2C_Notre_Dame_--_2014_--_1477.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/North_rose_window_of_Notre-Dame_de_Paris%2C_Aug_2010.jpg/960px-North_rose_window_of_Notre-Dame_de_Paris%2C_Aug_2010.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Notre-Dame_de_Paris_and_%C3%8Ele_de_la_Cit%C3%A9_at_dusk_140516_1.jpg/960px-Notre-Dame_de_Paris_and_%C3%8Ele_de_la_Cit%C3%A9_at_dusk_140516_1.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Cathedrale_Notre-Dame_de_Paris_nef_nouvelles_cloches.jpg/960px-Cathedrale_Notre-Dame_de_Paris_nef_nouvelles_cloches.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Cath%C3%A9drale_Notre-Dame_de_Paris_-_15.jpg/960px-Cath%C3%A9drale_Notre-Dame_de_Paris_-_15.jpg" ],
           intro: [
             "西堤島上的哥德式大教堂，巴黎的心臟",
             "修復後重新開放，必看玫瑰花窗與飛扶壁",
-            "當天清晨抵達 CDG，搭 RER B 進市區、放完行李再過來"
+            "清晨抵達 CDG，先到蒙帕納斯吃早午餐（Rue du Montparnasse 一帶是知名可麗餅街），11:15 後傳訊息給房東確認可放行李，放完行李再過來"
           ],
           notice: {
             ticket: "入場免費，建議 App 預約時段（塔樓另收費）",
             hours: "平日 07:50–19:00（週四延長至 22:00）、週末 08:15–19:30；2/3 為週三適用平日時段（官網防爬，以查證來源確認）",
             openDays: "每日開放（無固定公休日）",
-            tips: [ "交通：CDG → RER B → 市區 → 飯店放行李 → Metro／步行", "紅眼航班後的第一站，行程排鬆一點" ]
+            tips: [
+              "交通：CDG → RER B 到 Denfert-Rochereau → Metro 4 到 Montparnasse–Bienvenüe（早午餐、放行李）→ 約 11:45 搭 Metro 4（往 Porte de Clignancourt）直達 Cité（約 6 站）→ 步行約 5 分鐘",
+              "行李：房東最早 11:15 起可寄放（視情況，不保證），公寓 16:00 前不能使用浴室；請先在 Airbnb 完成線上身分驗證",
+              "備案：房東無法收行李時，可用 Nannybag、Stasher 等行李寄放平台預約蒙帕納斯車站一帶的合作點（地點與價格以 App 為準）",
+              "紅眼航班後的第一站，行程排鬆一點"
+            ]
           }
         },
         {
           name: "聖禮拜堂 Sainte-Chapelle",
           url: "https://www.sainte-chapelle.fr/",
           mapQuery: "Sainte-Chapelle Paris",
-          stay: "13:15–14:15",
+          stay: "13:45–14:45",
           coords: [48.8554, 2.345],
           images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Sainte_Chapelle_Interior_Stained_Glass.jpg/960px-Sainte_Chapelle_Interior_Stained_Glass.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Santa_Capilla%2C_Par%C3%ADs%2C_Francia%2C_2022-11-01%2C_DD_80-82_HDR.jpg/960px-Santa_Capilla%2C_Par%C3%ADs%2C_Francia%2C_2022-11-01%2C_DD_80-82_HDR.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Sainte-Chapelle%2C_Paris%2C_upper_chapel_rose.jpg/960px-Sainte-Chapelle%2C_Paris%2C_upper_chapel_rose.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Sainte-Chapelle_%28Upper_chapel%29.jpg/960px-Sainte-Chapelle_%28Upper_chapel%29.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Stained_Glass_%40_Chapelle_Haute_%40_Sainte-Chapelle_%40_Paris_%2829435839634%29.jpg/960px-Stained_Glass_%40_Chapelle_Haute_%40_Sainte-Chapelle_%40_Paris_%2829435839634%29.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Paris%2C_Sainte-Chapelle%2C_Obere_Kapelle%2C_Innenansicht_%2817%29.jpg/960px-Paris%2C_Sainte-Chapelle%2C_Obere_Kapelle%2C_Innenansicht_%2817%29.jpg" ],
           intro: [
@@ -979,7 +1012,7 @@ const TRIP_DATA = {
           name: "舊書攤＋塞納河＋聖路易島",
           url: "",
           mapQuery: "Île Saint-Louis Paris",
-          stay: "14:15–17:00",
+          stay: "14:45–17:30",
           coords: [48.8517, 2.3567],
           images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Bouquinistes_in_Paris_%2822890464511%29.jpg/960px-Bouquinistes_in_Paris_%2822890464511%29.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Paris_75005_Quai_de_Montebello_Bouquinistes_20071014.jpg/960px-Paris_75005_Quai_de_Montebello_Bouquinistes_20071014.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Ile_Saint-Louis_from_Pont_Sully%40_Paris_%2829769949642%29.jpg/960px-Ile_Saint-Louis_from_Pont_Sully%40_Paris_%2829769949642%29.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Paris_ile_Cite_ile_Saint_Louis_pont_Tournelle.jpg/960px-Paris_ile_Cite_ile_Saint_Louis_pont_Tournelle.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Pont_de_la_Tournelle%2C_Paris_3_April_2016.jpg/960px-Pont_de_la_Tournelle%2C_Paris_3_April_2016.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Pont_de_la_Tournelle_%2850299826243%29.jpg/960px-Pont_de_la_Tournelle_%2850299826243%29.jpg" ],
           intro: [
@@ -990,7 +1023,7 @@ const TRIP_DATA = {
           notice: {
             ticket: "免門票",
             hours: "舊書攤約中午後陸續開張、日落前收",
-            tips: [ "回程：Metro／步行", "冬天河邊風大，圍巾帽子帶著" ]
+            tips: [ "回程：Metro 4（Saint-Michel 或 Cité → Montparnasse–Bienvenüe）直達約 12 分鐘；公寓 16:00 後即可入住", "冬天河邊風大，圍巾帽子帶著" ]
           }
         }
       ]
@@ -1537,32 +1570,33 @@ const TRIP_DATA = {
           notice: {
             ticket: "免門票",
             hours: "店家大多 10:00–20:00",
-            tips: [ "回程：Metro／步行", "今晚回飯店先打包行李，明早 06:30 出發" ]
+            tips: [ "回程：Metro／步行", "今晚回住處先打包行李，明早 05:45 出發" ]
           }
         }
       ]
     },
     {
       date: "2027-02-13",
-      theme: "返程（約 06:30 出發）",
+      theme: "返程（約 05:45 出發）",
       spots: [
         {
-          name: "飯店 → 戴高樂機場 CDG T1",
+          name: "蒙帕納斯住宿 → 戴高樂機場 CDG T1",
           url: "",
           mapQuery: "Paris Charles de Gaulle Airport Terminal 1",
-          stay: "約 06:30 出發",
+          stay: "約 05:45 出發",
           coords: [49.0097, 2.5479],
           base: "airport",  // 出發/返程點：照常顯示但不參與 fitBounds
           images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Paris_Charles_de_Gaulle_Airport_Terminal_1.jpg/960px-Paris_Charles_de_Gaulle_Airport_Terminal_1.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Paris-Charles_de_Gaulle_Airport_Terminal_1%2C_16_June_2013.jpg/960px-Paris-Charles_de_Gaulle_Airport_Terminal_1%2C_16_June_2013.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Charles_de_Gaulle_Airport_Terminal_Interior.jpg/960px-Charles_de_Gaulle_Airport_Terminal_Interior.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Paris_CDG_International_Airport_January_8%2C_2011.jpg/960px-Paris_CDG_International_Airport_January_8%2C_2011.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Charles_de_Gaulle_Airport_terminal_2E.jpg/960px-Charles_de_Gaulle_Airport_terminal_2E.jpg" ],
           intro: [
-            "一早退房，搭 RER B 或計程車前往戴高樂機場第一航廈",
-            "09:45 起飛，抓前 3 小時左右抵達",
+            "清晨自助退房（11:00 前），步行到 Montparnasse–Bienvenüe 搭 Metro 4（往 Bagneux–Lucie Aubrac）3 站到 Denfert-Rochereau，轉 RER B 往機場，在 Aéroport Charles de Gaulle 1 站下車後搭免費 CDGVAL 到 T1",
+            "備案：計程車（蒙帕納斯屬左岸，定額 €65，約 40–50 分）",
+            "09:45 起飛，國際線建議至少提前 3 小時（約 06:45）到機場",
             "預留辦理退稅與報到時間"
           ],
           notice: {
-            ticket: "RER B 單程約 €12；計程車右岸定額約 €56，以官方公告為準",
+            ticket: "RER B 機場票約 €14、計程車左岸定額 €65（皆為官方 2026 年公告價，2027 以官方為準；計程車預約另加約 €4–7）",
             hours: "退稅（PABLO 機台）在托運前辦理，留足時間",
-            tips: [ "清晨 RER B 班距較長，先查首班車", "行李托運 25kg，前晚先秤重" ]
+            tips: [ "2/13 是週六，RER B 首班車與週末班表請前一晚用 RATP／IDFM 官網或 App 確認（第三方資料約 05:00 前後，未查到官方首班時刻）", "若遇罷工或施工，直接改搭計程車最穩", "行李托運 25kg，前晚先秤重" ]
           }
         },
         {
@@ -1631,14 +1665,14 @@ const TRIP_DATA = {
       },
       {
         name: "RER B（機場往返）", icon: "train",
-        when: [ "第一天 CDG→市區", "第十一天 市區→CDG（車程約 35–50 分）" ],
+        when: [ "第一天 CDG→市區（到 Denfert-Rochereau 轉 Metro 4 到蒙帕納斯）", "第十一天 市區→CDG（Denfert-Rochereau 上車，車程約 40–50 分）" ],
         ticket: [
-          "CDG 機場段單程約 €11.8（一般 t+ 票不含機場段）",
+          "CDG 機場段單程約 €14（IDFM 2026 年公告價，2027 以官方為準；一般 t+ 票不含機場段）",
           "Navigo 週卡全區版可直接搭",
           "以現場公告為準"
         ],
         hours: "約 04:50–23:50，清晨班距 10–20 分鐘",
-        tips: [ "購票認明「Paris–CDG」機場專用票", "月台與車廂顧好行李", "第十一天清晨出發，前一晚先查首班車時刻" ],
+        tips: [ "購票認明「Paris–CDG」機場專用票", "去 T1 要在 Aéroport Charles de Gaulle 1 站下車，再搭免費 CDGVAL 接駁", "月台與車廂顧好行李", "第十一天清晨出發，前一晚先查首班車與週六班表" ],
         images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/D%C3%A9part_d%27une_MI_79_du_RER_B_de_la_voie_43_de_la_gare_souterraine_de_Paris-Nord.jpg/960px-D%C3%A9part_d%27une_MI_79_du_RER_B_de_la_voie_43_de_la_gare_souterraine_de_Paris-Nord.jpg" ]
       },
       {
@@ -1658,15 +1692,15 @@ const TRIP_DATA = {
         images: []
       },
       {
-        name: "Roissybus／計程車（機場備案）", icon: "taxi",
+        name: "計程車（機場備案）", icon: "taxi",
         when: "第一天／第十一天 機場往返的替代方案",
         ticket: [
-          "Roissybus 機場–Opéra 約 €16.6（車程 60–75 分）",
-          "計程車機場–右岸定額約 €56，兩人以上分攤可考慮",
+          "計程車機場–左岸（含蒙帕納斯）定額 €65、右岸 €56（官方 2026 年公告價，2027 以官方為準）",
+          "預約另加約 €4–7；兩人以上分攤可考慮（Roissybus 已於 2026/3/1 停駛）",
           "以現場公告為準"
         ],
-        hours: "Roissybus 約 05:15–00:30；計程車 24 小時（清晨建議前一晚預約）",
-        tips: [ "第十一天 06:30 出發若擔心 RER B 清晨班距，預約計程車最穩", "只搭排班計程車，不理會航廈內攬客司機" ],
+        hours: "計程車 24 小時（清晨建議前一晚預約）",
+        tips: [ "第十一天 05:45 出發若擔心 RER B 清晨班次，預約計程車最穩", "只搭排班計程車，不理會航廈內攬客司機" ],
         images: []
       },
       {
@@ -2090,7 +2124,9 @@ const TRIP_DATA = {
       html += '<div style="padding:6px 0;">'
         + '<div style="font-weight:600;">' + nm + '</div>'
         + '<div class="kv"><span class="k">地址</span><span class="v">' + esc(h.address) + '</span></div>'
-        + '<div class="kv"><span class="k">入住／退房</span><span class="v">' + fmtDate(h.checkIn) + ' → ' + fmtDate(h.checkOut) + '</span></div>'
+        + '<div class="kv"><span class="k">入住／退房</span><span class="v">' + fmtDate(h.checkIn) + (h.checkInTime ? ' ' + esc(h.checkInTime) : '') + ' → ' + fmtDate(h.checkOut) + (h.checkOutTime ? ' ' + esc(h.checkOutTime) : '') + '</span></div>'
+        + (h.specs ? '<div class="kv"><span class="k">房型</span><span class="v">' + esc(h.specs) + '</span></div>' : '')
+        + (h.access && h.access.length ? '<div class="kv"><span class="k">前往方式</span><span class="v">' + h.access.map(t => '<div class="vl">' + esc(t) + '</div>').join('') + '</span></div>' : '')
         + '<div class="kv"><span class="k">訂房編號</span><span class="v">' + secHTML("hotelBookingRefs." + hi) + '</span></div>'
         + (h.tips && h.tips.length ? '<ul style="list-style:none;margin-top:6px;">' + h.tips.map(t =>
             '<li style="padding:2px 0;display:flex;gap:7px;"><span style="flex:0 0 auto;">' + ic("alert", "sm ic-terra") + '</span><span class="muted">' + esc(t) + '</span></li>'
