@@ -208,6 +208,10 @@
   .spot .intro p{margin:0 0 7px;}
   .spot .intro p:last-child{margin-bottom:0;}
   .spot.optional{border:2px dashed var(--terra);padding:18px 16px;}
+  .maybe-item{padding:14px 0;border-bottom:1px solid var(--line-soft);overflow-wrap:anywhere;}
+  .maybe-item:last-child{border-bottom:none;padding-bottom:0;}
+  .maybe-item h4{font-size:1rem;font-weight:700;margin-bottom:6px;letter-spacing:.01em;text-transform:none;}
+  .maybe-item p{font-size:.9rem;margin:0 0 4px;}
   .spot.optional .order-badge,.spot.optional .stay{color:var(--terra);}
   .wx-overall{font-size:.9rem;margin-bottom:14px;}
   .wx-overall p{margin:0 0 5px;}
@@ -964,6 +968,81 @@ const TRIP_DATA = {
       ]
     }
   ],
+
+  /* 可去可不去：考慮中的清單，獨立分頁，不影響每日行程／地圖／統計 */
+  maybe: {
+    note: "還在考慮的清單，決定要去再排進行程。",
+    groups: [
+      { category: "時尚", items: [
+          { name: "La Galerie Dior",
+            url: "https://www.galeriedior.com/en/practical-information",
+            what: "Dior 品牌展館",
+            price: "€16",
+            day: "2/12（香榭麗舍附近）",
+            notes: ["地址：11 rue François Ier", "週二休、約 11:00–19:00", "需先訂時段"] },
+          { name: "裝飾藝術博物館「Look! 40 ans de mode」",
+            url: "https://madparis.fr/Look-40-Years-of-Fashion-at-the-Museum",
+            what: "時尚特展，到 2027/4/4",
+            price: "約 €15",
+            day: "2/10（羅浮宮隔壁）",
+            notes: ["地址：107 Rue de Rivoli", "週一休"] },
+          { name: "Palais Galliera",
+            url: "https://www.palaisgalliera.paris.fr/expositions/en-volume-donner-corps-la-mode",
+            what: "巴黎時尚博物館",
+            price: "單展 €14／聯票 €17",
+            day: "2/12",
+            notes: ["地址：10 av. Pierre Ier de Serbie", "週一休、週五到 21:00", "「Un vestiaire à soi」到 2/14", "「En volume !」到 10/17"] }
+      ] },
+      { category: "體驗課", items: [
+          { name: "Les Popotes d'Arthur",
+            url: "https://www.lespopotesdarthur.fr/menu",
+            what: "逛市場＋料理課",
+            price: "€130 起",
+            day: "2/12（備選）",
+            notes: ["只開週二、四、五"] },
+          { name: "Galimard 調香水",
+            url: "https://www.galimard.com/en/product/perfume-creation-workshop-in-paris",
+            what: "調一瓶自己的香水",
+            price: "€89（含 100ml）",
+            notes: ["可選中文", "約 1.5–2 小時"] },
+          { name: "老佛爺馬卡龍課",
+            url: "https://haussmann.galerieslafayette.com/en/events/french-macaron-bakery-class-in-the-heart-of-paris",
+            what: "法式馬卡龍手作",
+            price: "€79",
+            day: "2/9",
+            notes: ["2027/2 起新版", "1.5 小時，多數英文"] },
+          { name: "Cook'n With Class 可頌課",
+            url: "https://cooknwithclass.com/course/croissant-baking-class-paris",
+            what: "可頌手作",
+            price: "€135",
+            notes: ["3 小時，英文", "地址：6 rue Baudelique, 75018"] },
+          { name: "Suki 皮革護照套",
+            url: "https://suki-paris.com/en/atelier-maroquinerie",
+            what: "皮革手作",
+            price: "€120",
+            notes: ["2.5 小時", "位在 17 區"] },
+          { name: "起司配酒品鑑（起司博物館）",
+            url: "https://musee-fromage-paris.com/en/experiences/cheese-wine-tasting-class/",
+            what: "起司＋葡萄酒品鑑入門",
+            price: "€70（官網首頁 2026/12 查）",
+            day: "地點同 2/6 起司博物館",
+            notes: ["1.5 小時，英文"] },
+          { name: "莫札瑞拉手作課（起司博物館）",
+            url: "https://musee-fromage-paris.com/experiences/fabrication-mozzarella-ricotta-beurre/",
+            what: "莫札瑞拉、瑞可達、奶油手作",
+            price: "€56",
+            day: "地點同 2/6 起司博物館",
+            notes: ["官網為法文頁面，授課語言要問"] }
+      ] },
+      { category: "在地導覽", items: [
+          { name: "Paris Greeters",
+            url: "https://internationalgreeter.org/destinations/paris",
+            what: "在地志工帶逛",
+            price: "免費（可捐款）",
+            notes: ["至少兩週前申請"] }
+      ] }
+    ]
+  },
 
   /* 每天一個物件，頁籤數量由此陣列長度自動產生（D1–D11 來自 Notion 行程表） */
   days: [
@@ -2239,6 +2318,7 @@ const TRIP_DATA = {
     { id: "prep", label: "行前準備", icon: "checksq" }
   ];
   TRIP_DATA.days.forEach((d, i) => tabs.push({ id: "day" + i, label: "第" + cnDay(i + 1) + "天" }));
+  tabs.push({ id: "maybe", label: "可去可不去", icon: "tag" });
   tabs.push({ id: "money", label: "記帳", icon: "wallet" });
 
   const tabbar = $("#tabbar");
@@ -2520,6 +2600,25 @@ const TRIP_DATA = {
 
     p.innerHTML = html;
     $$(".ov-row", p).forEach(r => r.addEventListener("click", () => activate("day" + r.dataset.day)));
+  })();
+
+  /* ==================== 可去可不去 ==================== */
+  (function renderMaybe() {
+    const M = TRIP_DATA.maybe;
+    const p = panel("maybe");
+    let html = '<p class="muted">' + esc(M.note) + '</p>';
+    M.groups.forEach((g, gi) => {
+      html += '<div class="card"><h3>' + secTitle("0" + (gi + 1), g.category, "", "tag") + '</h3>'
+        + g.items.map(it => '<div class="maybe-item">'
+          + '<h4><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.name) + ic("extlink", "sm") + '</a></h4>'
+          + ['<p>' + esc(it.what) + '</p>',
+             '<p>每人：' + esc(it.price) + '</p>',
+             it.day ? '<p>順路：' + esc(it.day) + '</p>' : '']
+              .concat(it.notes.map(n => '<p class="muted">' + esc(n) + '</p>')).join('')
+          + '</div>').join('')
+        + '</div>';
+    });
+    p.innerHTML = html;
   })();
 
   /* ==================== 1c. 交通資訊 ==================== */
