@@ -945,7 +945,7 @@ const TRIP_DATA = {
       category: "要提前預約的",
       items: [
         { name: "巴黎聖母院入場預約（2/3 中午）", note: "免費但建議 App 預約時段免排隊", deadline: "2027-02-01" },
-        { name: "地鐵票規劃：Navigo Easy 或週票", note: "行程幾乎每天搭 Metro／RER（含凡爾賽 RER C、機場 RER B），週票以週一起算可試算", deadline: "2027-01-30" },
+        { name: "地鐵票規劃：Navigo Easy 或週票", note: "行程幾乎每天搭 Metro／RER（含凡爾賽 Transilien N、機場 RER B），週票以週一起算可試算", deadline: "2027-01-30" },
         { name: "完成 Airbnb 線上入住身分驗證（取得門禁密碼）", note: "每筆訂單都必須在線上提交有效身分證件並完成入住流程，才會收到公寓門禁密碼；沒完成可能被拒絕入住且無法退款。建議出發前一週確認完成", deadline: "2027-01-27" },
         { name: "傳訊息給房東確認 2/3 行李寄放時間", note: "2/3 早上 07:10 落地，房東最早 11:15 起可寄放行李（視情況、不保證），公寓 16:00 才能進去。請出發前一週先傳訊息確認", deadline: "2027-01-26" }
       ]
@@ -1278,7 +1278,14 @@ const TRIP_DATA = {
             ticket: "需門票：Passport 票約 €24 起，務必官網預約時段，以官網為準",
             hours: "冬季（11/1–3/31）09:00–17:30，週一休館（2/7 為週日，正常開放但人多，開門就進場）；官網防爬，以查證來源確認",
             openDays: "週一休館",
-            tips: [ "交通：飯店 → Metro → RER C → Versailles Château Rive Gauche → 步行", "安檢排隊長，提早 30 分鐘到" ]
+            tips: [
+              "交通：蒙帕納斯車站 → Transilien N 線 → Versailles-Chantiers",
+              "下車步行約 18 分鐘到宮殿",
+              "車程約 12–30 分鐘（視班次）",
+              "2/7 早上施工：往 Rambouillet 方向巴黎首班 08:20",
+              "出發前一晚查即時班次",
+              "安檢排隊長，提早 30 分鐘到"
+            ]
           }
         },
         {
@@ -1314,7 +1321,11 @@ const TRIP_DATA = {
             ticket: "含在 Passport 票內；冬季花園多為免費開放（噴泉秀停演），以官網為準",
             hours: "花園冬季 08:00–18:00；特里亞農 12:00–17:30（冬季），以查證來源確認（官網防爬）",
             openDays: "特里亞農週一休館（同凡爾賽宮）；花園天候不佳時關閉",
-            tips: [ "回程：RER C → 巴黎 → 飯店", "園區極大，穿好走的鞋" ]
+            tips: [
+              "回程：原路（Versailles-Chantiers 搭 N 線回蒙帕納斯）",
+              "備案：RER C（Versailles Château Rive Gauche 上車）",
+              "園區極大，穿好走的鞋"
+            ]
           }
         }
       ]
@@ -1756,11 +1767,19 @@ const TRIP_DATA = {
         images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/D%C3%A9part_d%27une_MI_79_du_RER_B_de_la_voie_43_de_la_gare_souterraine_de_Paris-Nord.jpg/960px-D%C3%A9part_d%27une_MI_79_du_RER_B_de_la_voie_43_de_la_gare_souterraine_de_Paris-Nord.jpg" ]
       },
       {
-        name: "RER C（凡爾賽）", icon: "train",
-        when: "第五天 凡爾賽宮一日往返",
-        ticket: [ "巴黎市區–凡爾賽單程約 €4（Navigo 週卡涵蓋）", "以現場公告為準" ],
-        hours: "約 05:30–00:30，往凡爾賽方向約 15 分鐘一班",
-        tips: [ "搭往 Versailles Château Rive Gauche 方向，下車步行約 10 分鐘到宮殿", "RER C 分支多，上車前確認列車終點站顯示" ],
+        name: "Transilien N（凡爾賽）", icon: "train",
+        when: "第五天 凡爾賽宮一日往返（2/7 週日）",
+        ticket: [ "單程 Métro-Train-RER 票 €2.60（IDFM 2027）", "Navigo 週卡涵蓋", "以現場公告為準" ],
+        hours: "2/7 早上往 Rambouillet 方向首班 08:20（官方施工公告・其他時刻出發前確認）",
+        tips: [
+          "蒙帕納斯車站上車 → Versailles-Chantiers 下車",
+          "車程約 12–30 分鐘",
+          "下車步行約 18 分鐘到宮殿",
+          "回程原路",
+          "2 月週末常施工（出發前查即時班次）",
+          "備案：Metro 13 到 Invalides 轉 RER C → Versailles Château Rive Gauche（步行約 10 分鐘）",
+          "RER C 西段：官方公告 1/4–3/7 無施工並加開班次"
+        ],
         images: []
       },
       {
