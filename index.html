@@ -947,7 +947,8 @@ const TRIP_DATA = {
         { name: "巴黎聖母院入場預約（2/3 中午）", note: "免費但建議 App 預約時段免排隊", deadline: "2027-02-01" },
         { name: "地鐵票規劃：Navigo Easy 或週票", note: "行程幾乎每天搭 Metro／RER（含凡爾賽 Transilien N、機場 RER B）\n週票全區 €33.40（週一～週日・含機場）\n單程票 €2.60\n機場票 €14.90（IDFM 2027）\n本行程橫跨兩個計價週，買前先試算", deadline: "2027-01-30" },
         { name: "完成 Airbnb 線上入住身分驗證（取得門禁密碼）", note: "每筆訂單都必須在線上提交有效身分證件並完成入住流程，才會收到公寓門禁密碼；沒完成可能被拒絕入住且無法退款。建議出發前一週確認完成", deadline: "2027-01-27" },
-        { name: "傳訊息給房東確認 2/3 行李寄放時間", note: "2/3 早上 07:10 落地，房東最早 11:15 起可寄放行李（視情況、不保證），公寓 16:00 才能進去。請出發前一週先傳訊息確認", deadline: "2027-01-26" }
+        { name: "傳訊息給房東確認 2/3 行李寄放時間", note: "2/3 早上 07:10 落地，房東最早 11:15 起可寄放行李（視情況、不保證），公寓 16:00 才能進去。請出發前一週先傳訊息確認", deadline: "2027-01-26" },
+        { id: "fromage-museum-0206", name: "訂 2/6 起司博物館英文導覽（2 人）", note: "11:15 場（€20／人）\n英文頁線上訂位尚未開放（2026/12 查），可寄 contact@musee-fromage-paris.com\n法文版同時段標法語，訂位時指定英文\nhttps://musee-fromage-paris.com/en/experiences/museum-visit-tasting/", deadline: "2027-01-30" }
       ]
     },
     {
@@ -1240,13 +1241,13 @@ const TRIP_DATA = {
     },
     {
       date: "2027-02-06",
-      theme: "12→11區｜Aligre＋Bastille（建議 08:00 出發）",
+      theme: "12→4→11區｜Aligre＋起司博物館＋Bastille（建議 08:00 出發）",
       spots: [
         {
           name: "阿里格市集 Marché d'Aligre",
           url: "",
           mapQuery: "Marché d'Aligre Paris",
-          stay: "08:30–11:00",
+          stay: "08:30–10:00",
           coords: [48.849, 2.3785],
           images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/March%C3%A9_dAligre_3.jpg/960px-March%C3%A9_dAligre_3.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/March%C3%A9_dAligre_4.jpg/960px-March%C3%A9_dAligre_4.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/March%C3%A9_Couvert_Beauvau_-_Paris_XII_%28FR75%29_-_2021-05-23_-_1.jpg/960px-March%C3%A9_Couvert_Beauvau_-_Paris_XII_%28FR75%29_-_2021-05-23_-_1.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/March%C3%A9_Beauvau_int%C3%A9rieur.jpg/960px-March%C3%A9_Beauvau_int%C3%A9rieur.jpg" ],
           intro: [
@@ -1263,27 +1264,57 @@ const TRIP_DATA = {
           }
         },
         {
-          name: "採買起司＋麵包＋水果",
+          name: "採買麵包＋水果",
           url: "",
           mapQuery: "Marché d'Aligre Paris",
-          stay: "11:00–12:00",
+          stay: "10:00–10:40",
           coords: [48.8487, 2.379],
-          images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Paris-Rue_Mouffetard-106-Fromagerie-2017-gje.jpg/960px-Paris-Rue_Mouffetard-106-Fromagerie-2017-gje.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Pezenas_Market_-_Cheese_stall_-_Flickr_-_MajiksBox_-_resting.jpg/960px-Pezenas_Market_-_Cheese_stall_-_Flickr_-_MajiksBox_-_resting.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Paris_-_Fromagerie_Laurent_Dubois.jpg/960px-Paris_-_Fromagerie_Laurent_Dubois.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Vitrine_dans_une_fromagerie_%2834051774134%29.jpg/960px-Vitrine_dans_une_fromagerie_%2834051774134%29.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Paris_10e_Rue_Beaurepaire_Boulangerie_653.jpg/960px-Paris_10e_Rue_Beaurepaire_Boulangerie_653.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Boulangerie_de_Saint-Maurice-de-Beynost_%28Ain%2C_France%29_-_des_baguettes_de_pain.JPG/960px-Boulangerie_de_Saint-Maurice-de-Beynost_%28Ain%2C_France%29_-_des_baguettes_de_pain.JPG" ],
+          images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Paris_10e_Rue_Beaurepaire_Boulangerie_653.jpg/960px-Paris_10e_Rue_Beaurepaire_Boulangerie_653.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Boulangerie_de_Saint-Maurice-de-Beynost_%28Ain%2C_France%29_-_des_baguettes_de_pain.JPG/960px-Boulangerie_de_Saint-Maurice-de-Beynost_%28Ain%2C_France%29_-_des_baguettes_de_pain.JPG" ],
           intro: [
-            "推薦：Fromagerie Aligre（15 Rue Aligre，起司選擇豐富）、Ma Petite Épicerie（18 Rue d'Aligre，葡萄牙紅酒／起司／橄欖油）、Blé Sucré（7 Rue Antoine Vollon，人氣可頌與麵包）",
-            "湊一頓道地的法式野餐午餐"
+            "推薦：Blé Sucré（7 Rue Antoine Vollon，人氣可頌與麵包）",
+            "水果在露天攤買",
+            "起司等導覽後在博物館商店買"
           ],
           notice: {
             ticket: "食材費另計",
             hours: "市場內／步行採買",
-            tips: [ "想帶起司回台灣的話，請店家真空包裝並先查檢疫規定" ]
+            tips: [ "10:40 準時離開，步行約 30 分鐘到聖路易島（11:15 導覽）" ]
+          }
+        },
+        {
+          name: "起司博物館導覽＋試吃（Musée Vivant du Fromage）",
+          url: "https://musee-fromage-paris.com/en/experiences/museum-visit-tasting/",
+          mapQuery: "Musée Vivant du Fromage 39 rue Saint-Louis-en-l'Île Paris",
+          stay: "11:15–12:30",
+          coords: [48.851941, 2.356112],
+          images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Mus%C3%A9e_Vivant_du_fromage%2C_janvier_2025.jpg/960px-Mus%C3%A9e_Vivant_du_fromage%2C_janvier_2025.jpg" ],
+          intro: [
+            "英文導覽 1 小時、€20／人",
+            "起司師傅介紹歷史與做法",
+            "現場示範起司製作",
+            "試吃 5 款起司",
+            "酒或果汁可加點",
+            "12:15–12:30 館內商店買午餐起司"
+          ],
+          notice: {
+            ticket: "需購票 €20／人・建議預約",
+            hours: "週一–六 10:00–19:30",
+            tips: [
+              "地址：39 rue Saint-Louis-en-l'Île, 75004",
+              "排 11:15 場（官網節目表標英文，非指定日期・以場次為準）",
+              "官網法文版同時段標法語，訂位時確認是英文場",
+              "英文頁線上訂位尚未開放（2026/12 查）",
+              "訂位信箱：contact@musee-fromage-paris.com",
+              "訂位電話：+33 1 48 03 98 18",
+              "想帶起司回台灣：請店家真空包裝並先查檢疫規定"
+            ]
           }
         },
         {
           name: "市場食材午餐 → Bastille／11區",
           url: "",
           mapQuery: "Place de la Bastille Paris",
-          stay: "12:00–17:00",
+          stay: "12:30–17:00",
           coords: [48.8532, 2.3692],
           images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Place_de_la_Bastille%2C_avril_2021.jpg/960px-Place_de_la_Bastille%2C_avril_2021.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Place_de_la_Bastille_depuis_l%27Op%C3%A9ra.jpg/960px-Place_de_la_Bastille_depuis_l%27Op%C3%A9ra.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Side_View_of_the_Op%C3%A9ra_Bastille.jpg/960px-Side_View_of_the_Op%C3%A9ra_Bastille.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Column_of_Place_de_la_Bastille%2C_Port_de_l%27Arsenal%2C_Paris_January_2017.jpg/960px-Column_of_Place_de_la_Bastille%2C_Port_de_l%27Arsenal%2C_Paris_January_2017.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Paris_port_Arsenal.jpg/960px-Paris_port_Arsenal.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Paris_port_jardin_Arsenal.jpg/960px-Paris_port_jardin_Arsenal.jpg" ],
           intro: [
@@ -1293,8 +1324,8 @@ const TRIP_DATA = {
           ],
           notice: {
             ticket: "免門票",
-            hours: "午餐 12:00–13:30，慢逛 13:30–17:00",
-            tips: [ "回程：Metro／步行", "冬天戶外野餐冷，可找有座位的公園或帶回飯店吃" ]
+            hours: "午餐 12:50–13:45，慢逛 13:45–17:00",
+            tips: [ "從起司博物館步行約 15–20 分鐘到 Bastille", "回程：Metro／步行", "冬天戶外野餐冷，可找有座位的公園或帶回飯店吃" ]
           }
         }
       ]
