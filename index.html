@@ -1349,30 +1349,23 @@ const TRIP_DATA = {
     },
     {
       date: "2027-02-09",
-      theme: "9區｜Opéra＋Haussmann（建議 09:30 出發）",
+      theme: "9區｜Opéra 外觀＋Haussmann（建議 09:30 出發）",
       spots: [
         {
-          name: "巴黎歌劇院（加尼葉宮）",
+          name: "加尼葉歌劇院外觀",
           url: "https://www.operadeparis.fr/",
           mapQuery: "Palais Garnier Paris",
-          stay: "10:00–11:30",
+          stay: "10:00–10:20",
           coords: [48.872, 2.3316],
-          images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Monumental_stairway_of_the_palais_Garnier_opera_in_Paris.jpg/960px-Monumental_stairway_of_the_palais_Garnier_opera_in_Paris.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Ceilings_of_the_palais_Garnier_opera_in_Paris%2C_05.jpg/960px-Ceilings_of_the_palais_Garnier_opera_in_Paris%2C_05.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Palais_Garnier%27s_grand_salon%2C_12_February_2008.jpg/960px-Palais_Garnier%27s_grand_salon%2C_12_February_2008.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Paris_Op%C3%A9ra_Garnier_Innen_Grand_Foyer_06.jpg/960px-Paris_Op%C3%A9ra_Garnier_Innen_Grand_Foyer_06.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Palais_Garnier_auditorium_and_stage.jpg/960px-Palais_Garnier_auditorium_and_stage.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/West_facade_of_Palais_Garnier%2C_Paris_2017.jpg/960px-West_facade_of_Palais_Garnier%2C_Paris_2017.jpg" ],
+          images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/West_facade_of_Palais_Garnier%2C_Paris_2017.jpg/960px-West_facade_of_Palais_Garnier%2C_Paris_2017.jpg" ],
           intro: [
             "《歌劇魅影》的舞台原型",
-            "金箔大階梯與夏卡爾天頂畫華麗到不真實",
-            "白天開放自由參觀"
+            "只看外觀、短暫拍照"
           ],
           notice: {
-            ticket: "參觀需門票 €25（非歐洲經濟區成人・以官網為準）",
-            hours: "10:00–15:30（最後入場 14:30；8 月延長至 16:30），常因排練或演出臨時關閉部分區域甚至謝客，以官網當日公告為準（查證來源）",
-            openDays: "全年開放參觀（僅 1/1、5/1 公休），但排練/演出時常有臨時謝客，建議出發前一晚查官網",
             tips: [
               "交通：飯店 → Metro → Opéra",
-              "參觀票只在官網買（現場不賣）",
-              "參觀票於參觀日前 30 天開賣（約 1/10 起）",
-              "參觀票不含看表演",
-              "看表演改在 2/11 晚上青年場"
+              "內部 2/11 晚上看芭蕾時參觀"
             ]
           }
         },
@@ -1380,7 +1373,7 @@ const TRIP_DATA = {
           name: "老佛爺百貨 Galeries Lafayette",
           url: "https://haussmann.galerieslafayette.com/",
           mapQuery: "Galeries Lafayette Haussmann Paris",
-          stay: "11:45–14:00",
+          stay: "10:30–14:00",
           coords: [48.8737, 2.332],
           images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Galer%C3%ADas_Lafayette_Haussmann%2C_Par%C3%ADs%2C_Francia%2C_2022-10-31%2C_DD_11-13_HDR.jpg/960px-Galer%C3%ADas_Lafayette_Haussmann%2C_Par%C3%ADs%2C_Francia%2C_2022-10-31%2C_DD_11-13_HDR.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Galeries_Lafayette_Paris_Dome_Detail.jpg/960px-Galeries_Lafayette_Paris_Dome_Detail.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Galeries_Lafayette_Paris_Dome.jpg/960px-Galeries_Lafayette_Paris_Dome.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Galeries_Lafayette_dome%2C_Paris.jpg/960px-Galeries_Lafayette_dome%2C_Paris.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Galerie_Lafayette_Haussmann_Dome.jpg/960px-Galerie_Lafayette_Haussmann_Dome.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Galeries_Lafayette_Haussmann_Inside.jpg/960px-Galeries_Lafayette_Haussmann_Inside.jpg" ],
           intro: [
@@ -2963,8 +2956,8 @@ const TRIP_DATA = {
         + carouselHTML(s.images || [], s.name)
         + '<div class="body"><div class="intro">' + lines(s.intro).map(t => '<p>' + esc(t) + '</p>').join('') + '</div>'
         + '<div class="notice"><div class="nt-title">' + ic("alert", "sm ic-terra") + ' Notes ・ 注意提醒</div><ul>'
-        + '<li>' + ic("ticket", "sm ic-blue") + '<span>票券：' + esc(s.notice.ticket) + '</span></li>'
-        + '<li>' + ic("clock", "sm ic-gold") + '<span>開放時間：' + esc(s.notice.hours) + '</span></li>'
+        + (s.notice.ticket ? '<li>' + ic("ticket", "sm ic-blue") + '<span>票券：' + esc(s.notice.ticket) + '</span></li>' : '')
+        + (s.notice.hours ? '<li>' + ic("clock", "sm ic-gold") + '<span>開放時間：' + esc(s.notice.hours) + '</span></li>' : '')
         + (s.notice.openDays ? '<li>' + ic("calendar", "sm ic-sage") + '<span>開放星期：' + esc(s.notice.openDays) + '</span></li>' : '')
         + (s.notice.tips || []).map(t => {
             const ti = tipIcon(t);
