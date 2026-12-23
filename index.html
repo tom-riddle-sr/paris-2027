@@ -207,6 +207,8 @@
   .spot .intro{font-size:.95rem;}
   .spot .intro p{margin:0 0 7px;}
   .spot .intro p:last-child{margin-bottom:0;}
+  .spot.optional{border:2px dashed var(--terra);padding:18px 16px;}
+  .spot.optional .order-badge,.spot.optional .stay{color:var(--terra);}
   .wx-overall{font-size:.9rem;margin-bottom:14px;}
   .wx-overall p{margin:0 0 5px;}
   .ss-dress .dl{margin-bottom:7px;}
@@ -1790,6 +1792,28 @@ const TRIP_DATA = {
             tips: [ "回程：Metro／步行", "今晚回住處先打包行李，明早 05:45 出發", "Salomon 備案：旗艦店 42 Av. des Champs-Élysées（週一至六 10:00–20:30・週日 11:00–20:00・以現場為準）" ]
           }
         }
+      ],
+      /* 備選（考慮中）：不屬於已排定行程，不進節點圖／地圖／總覽 */
+      options: [
+        {
+          name: "備選｜Les Popotes d'Arthur 市場＋法式料理課",
+          url: "https://www.lespopotesdarthur.fr/menu",
+          intro: [
+            "考慮中，尚未預訂",
+            "主廚在自家開課",
+            "先逛市場（週五應為 Marché Popincourt，出發前確認）",
+            "下廚",
+            "吃三道式午餐配酒",
+            "€130 起／人（兩人約 €260 起）",
+            "最多 6 人",
+            "只開週二、四、五"
+          ],
+          tips: [
+            "早上開始、約到午後",
+            "確切時間與語言需向主廚確認：lespopotesdarthur@gmail.com",
+            "若要去，當天凱旋門／香榭麗舍改下午"
+          ]
+        }
       ]
     },
     {
@@ -3158,6 +3182,18 @@ const TRIP_DATA = {
         + (mapsUrl && s.url
           ? '<li>' + ic("extlink", "sm ic-blue") + '<span><a href="' + esc(s.url) + '" target="_blank" rel="noopener">官網 ↗</a></span></li>'
           : '')
+        + '</ul></div></div></div>';
+    });
+
+    /* 備選卡 */
+    (day.options || []).forEach(o => {
+      html += '<div class="card spot optional">'
+        + '<div class="spot-head"><span class="order-badge">備選・考慮中</span>'
+        + '<h3><a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.name) + ic("extlink") + '</a></h3>'
+        + '<div class="stay">' + ic("clock", "sm") + '備選</div></div>'
+        + '<div class="body"><div class="intro">' + o.intro.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>'
+        + '<div class="notice"><div class="nt-title">' + ic("alert", "sm ic-terra") + ' Notes ・ 注意提醒</div><ul>'
+        + o.tips.map(t => '<li>' + ic(tipIcon(t), "sm ic-blue") + '<span>' + linkify(esc(t)) + '</span></li>').join('')
         + '</ul></div></div></div>';
     });
 
