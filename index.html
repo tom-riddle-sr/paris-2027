@@ -2920,9 +2920,12 @@ const TRIP_DATA = {
     }
     const map = L.map(el, { scrollWheelZoom: false, zoomControl: false });
     L.control.zoom({ position: "bottomright" }).addTo(map);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    L.tileLayer("https://{s}.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      subdomains: ["server", "services"], maxZoom: 16,
+      attribution: '&copy; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community'
+    }).addTo(map);
+    L.tileLayer("https://{s}.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+      subdomains: ["server", "services"], maxZoom: 16
     }).addTo(map);
     /* 城市邊界描邊：主色 75% 透明、2px 虛線（內嵌簡化 GeoJSON，不外抓） */
     if (TRIP_DATA.cityBoundary) {
@@ -2973,9 +2976,12 @@ const TRIP_DATA = {
     }
     const map = L.map(el, { scrollWheelZoom: false, zoomControl: false });
     L.control.zoom({ position: "bottomright" }).addTo(map);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    L.tileLayer("https://{s}.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      subdomains: ["server", "services"], maxZoom: 16,
+      attribution: '&copy; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community'
+    }).addTo(map);
+    L.tileLayer("https://{s}.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+      subdomains: ["server", "services"], maxZoom: 16
     }).addTo(map);
     const CAT_ICON = { hotel: "home", pharm: "plus", market: "cart", police: "shield", fire: "flame" };
     pts.forEach(x => {
