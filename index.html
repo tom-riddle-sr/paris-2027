@@ -937,7 +937,7 @@ const TRIP_DATA = {
         { name: "奧賽博物館門票（2/5）", note: "官網預售免排隊；週一休館（2/5 為週五可入場）", deadline: "2027-01-25" },
         { name: "艾菲爾鐵塔登塔票（2/8）", note: "官網約提前 2 個月開賣，熱門時段秒殺", deadline: "2026-12-10" },
         { name: "聖禮拜堂門票（2/3 下午）", note: "時段票，建議訂 13:45 前後場次；與巴黎古監獄有聯票可比價", deadline: "2027-01-25" },
-        { name: "巴黎歌劇院第五類超便宜票（看演出）", note: "推薦 2/10（三）19:30《Katia Kabanova》€25（2/9 在 Garnier 窗口買・可能售完）", deadline: "2027-02-09" }
+        { id: "ballet-jeunes-0121", name: "1/21 台灣 19:00 搶芭蕾青年票（2 張）", note: "2/11《Correspondances nocturnes》青年場（先在 operadeparis.fr 註冊帳號）", deadline: "2027-01-21" }
       ]
     },
     {
@@ -1372,23 +1372,7 @@ const TRIP_DATA = {
               "參觀票只在官網買（現場不賣）",
               "參觀票於參觀日前 30 天開賣（約 1/10 起）",
               "參觀票不含看表演",
-              "超便宜票：看演出的第五類票（視線受限）",
-              "《Katia Kabanova》與《Correspondances nocturnes》都在 Palais Garnier 演出",
-              "推薦 2/10（三）19:30《Katia Kabanova》€25（羅浮宮當天晚上）",
-              "2/9 參觀時順手在 Garnier 窗口買",
-              "第五類通常在窗口買（開賣日起即可買）",
-              "已開賣一段時間（可能售完・不保證買得到）",
-              "可先上官網看（不保證每個通路都有每類票）",
-              "Garnier 窗口：週一至六 10:00–18:30（rue Scribe／rue Auber 轉角）",
-              "Bastille 窗口：週二至六 14:30–18:30（120 rue de Lyon）",
-              "備選 2/4（四）19:30 同劇 €25",
-              "備選 2/7（日）14:30 同劇 €25（跟凡爾賽撞期）",
-              "備選 2/12（五）19:30 芭蕾《Correspondances nocturnes》€12（隔天 05:45 出發）",
-              "歌劇有法英字幕（第五類可能看不到）",
-              "芭蕾不需要懂語言",
-              "第六類 €10：幾乎看不到舞台",
-              "第六類當天開演前 2 小時於 Garnier 窗口買（週日假日 1 小時）",
-              "第六類每人限 2 張"
+              "看表演改在 2/11 晚上青年場"
             ]
           }
         },
@@ -1457,7 +1441,7 @@ const TRIP_DATA = {
           ],
           notice: {
             ticket: "需門票約 €22，務必官網預約時段；週二休館（2/10 為週三正常開放），以官網為準",
-            hours: "09:00–18:00，週三、五延長至 21:45（最後入場 20:45，其他日最後入場 17:00）；2/10 為週三，適用延長開放（查證來源）",
+            hours: "09:00–18:00，週三、五延長至 21:00（最晚入場 20:00，其他日最後入場 17:00）；2/10 為週三，適用延長開放（查證來源）",
             openDays: "週二休館（1/1、5/1、12/25 亦公休）",
             tips: [ "交通：飯店 → Metro → Palais Royal–Musée du Louvre", "從 Carrousel 商場入口進場排隊較短" ]
           }
@@ -1555,7 +1539,32 @@ const TRIP_DATA = {
           notice: {
             ticket: "免門票",
             hours: "畫家攤位約 10:00–日落",
-            tips: [ "回程：Metro", "請畫家作畫先談好價錢" ]
+            tips: [ "下一站：Metro → Opéra（19:30 芭蕾青年場）", "請畫家作畫先談好價錢" ]
+          }
+        },
+        {
+          name: "芭蕾青年場《Correspondances nocturnes》",
+          url: "https://www.operadeparis.fr/saison-26-27/ballet/correspondances-nocturnes",
+          mapQuery: "Palais Garnier Paris",
+          stay: "19:30 開演",
+          coords: [48.872, 2.3316],
+          images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Monumental_stairway_of_the_palais_Garnier_opera_in_Paris.jpg/960px-Monumental_stairway_of_the_palais_Garnier_opera_in_Paris.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Ceilings_of_the_palais_Garnier_opera_in_Paris%2C_05.jpg/960px-Ceilings_of_the_palais_Garnier_opera_in_Paris%2C_05.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Palais_Garnier%27s_grand_salon%2C_12_February_2008.jpg/960px-Palais_Garnier%27s_grand_salon%2C_12_February_2008.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Paris_Op%C3%A9ra_Garnier_Innen_Grand_Foyer_06.jpg/960px-Paris_Op%C3%A9ra_Garnier_Innen_Grand_Foyer_06.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Palais_Garnier_auditorium_and_stage.jpg/960px-Palais_Garnier_auditorium_and_stage.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/West_facade_of_Palais_Garnier%2C_Paris_2017.jpg/960px-West_facade_of_Palais_Garnier%2C_Paris_2017.jpg" ],
+          intro: [
+            "Palais Garnier 芭蕾《Correspondances nocturnes》",
+            "青年預演場（Avant-première jeunes）"
+          ],
+          notice: {
+            ticket: "需購票：全場單一價 €10（限 28 歲以下）",
+            hours: "19:30 開演",
+            tips: [
+              "每人每場最多 2 張",
+              "1/21（四）巴黎 12:00＝台灣 19:00 開賣",
+              "先在 operadeparis.fr 註冊帳號",
+              "票記名（入場帶護照）",
+              "官方條款同時寫「未滿 28 歲」與「1998/1/1 後出生」",
+              "生日在 2/11 前滿 28：先寫信確認",
+              "回程：Metro"
+            ]
           }
         }
       ]
@@ -2620,7 +2629,7 @@ const TRIP_DATA = {
   const prepDefaults = () => {
     const out = [];
     TRIP_DATA.prep.forEach((cat, ci) => cat.items.forEach((it, ii) => out.push({
-      id: "d" + ci + "-" + ii, category: cat.category,
+      id: it.id || "d" + ci + "-" + ii, category: cat.category,
       name: it.name, note: it.note || "", deadline: it.deadline || "",
       isDefault: true, lsKey: "trip::" + TRIP_DATA.id + "::prep::" + ci + "::" + ii
     })));
