@@ -938,7 +938,7 @@ const TRIP_DATA = {
         { name: "艾菲爾鐵塔登塔票（2/8）", note: "官網約提前 2 個月開賣，熱門時段秒殺", deadline: "2026-12-10" },
         { name: "聖禮拜堂門票（2/3 下午）", note: "時段票，建議訂 13:45 前後場次；與巴黎古監獄有聯票可比價", deadline: "2027-01-25" },
         { id: "ballet-jeunes-0121", name: "1/21 台灣 19:00 搶芭蕾青年票（2 張）", note: "2/11《Correspondances nocturnes》青年場（先在 operadeparis.fr 註冊帳號）", deadline: "2027-01-21" },
-        { id: "louvre-nocturne-0205", name: "1/25 起搶羅浮宮 2/5 免費夜場（2 張）", note: "搶票：https://ticket.louvre.fr/nocturne-gratuite", deadline: "2027-02-04" }
+        { id: "louvre-nocturne-0205", name: "1/25 起搶羅浮宮 2/5 免費夜場（2 張）", note: "已訂閱電子報，收到開放通知就進去訂\n1/25 起每天點進訂票頁看，1/29 起早晚各一次\n看到 5 février 2027、價格 0.00 € 才是免費場，付費票不要買\nhttps://ticket.louvre.fr/nocturne-gratuite", deadline: "2027-02-04" }
       ]
     },
     {
@@ -2714,7 +2714,7 @@ const TRIP_DATA = {
       + '<input type="checkbox"' + (it.done ? ' checked' : '') + (ro ? ' disabled' : '') + '>'
       + '<span class="txt"><span class="name">' + esc(it.name) + '</span>'
       + (it.deadline ? '<span class="deadline">截止 ' + fmtDl(it.deadline) + '</span>' : '')
-      + (it.note ? '<br><span class="muted">' + linkify(esc(it.note)) + '</span>' : '')
+      + (it.note ? '<br><span class="muted">' + linkify(esc(it.note)).replace(/\n/g, '<br>') + '</span>' : '')
       + '</span>'
       + (!it.isDefault && !ro ? '<button type="button" class="row-act del prep-del" data-del="' + esc(it.id) + '" title="刪除自訂提醒">' + ic("trash", "sm") + '</button>' : '')
       + '</label>';
