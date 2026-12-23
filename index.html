@@ -945,7 +945,7 @@ const TRIP_DATA = {
       category: "要提前預約的",
       items: [
         { name: "巴黎聖母院入場預約（2/3 中午）", note: "免費但建議 App 預約時段免排隊", deadline: "2027-02-01" },
-        { name: "地鐵票規劃：Navigo Easy 或週票", note: "行程幾乎每天搭 Metro／RER（含凡爾賽 Transilien N、機場 RER B），週票以週一起算可試算", deadline: "2027-01-30" },
+        { name: "地鐵票規劃：Navigo Easy 或週票", note: "行程幾乎每天搭 Metro／RER（含凡爾賽 Transilien N、機場 RER B）\n週票全區 €33.40（週一～週日・含機場）\n單程票 €2.60\n機場票 €14.90（IDFM 2027）\n本行程橫跨兩個計價週，買前先試算", deadline: "2027-01-30" },
         { name: "完成 Airbnb 線上入住身分驗證（取得門禁密碼）", note: "每筆訂單都必須在線上提交有效身分證件並完成入住流程，才會收到公寓門禁密碼；沒完成可能被拒絕入住且無法退款。建議出發前一週確認完成", deadline: "2027-01-27" },
         { name: "傳訊息給房東確認 2/3 行李寄放時間", note: "2/3 早上 07:10 落地，房東最早 11:15 起可寄放行李（視情況、不保證），公寓 16:00 才能進去。請出發前一週先傳訊息確認", deadline: "2027-01-26" }
       ]
@@ -1724,7 +1724,7 @@ const TRIP_DATA = {
             "預留辦理退稅與報到時間"
           ],
           notice: {
-            ticket: "RER B 機場票約 €14、計程車左岸定額 €65（皆為官方 2026 年公告價，2027 以官方為準；計程車預約另加約 €4–7）",
+            ticket: "RER B 機場票 €14.90（IDFM 2027）、計程車左岸定額 €65（2026 年公告價，2027 出發前確認；預約另加約 €4–7）",
             hours: "退稅（PABLO 機台）在托運前辦理，留足時間",
             tips: [ "2/13 是週六，RER B 首班車與週末班表請前一晚用 RATP／IDFM 官網或 App 確認（第三方資料約 05:00 前後，未查到官方首班時刻）", "若遇罷工或施工，直接改搭計程車最穩", "行李托運 25kg，前晚先秤重" ]
           }
@@ -1783,9 +1783,13 @@ const TRIP_DATA = {
         name: "Metro 地鐵", icon: "train",
         when: [ "每天市區移動（第一天～第十天）", "行程各點幾乎都在地鐵沿線" ],
         ticket: [
-          "單程 t+ 票約 €2.5",
-          "建議 Navigo Easy 卡（空卡 €2）：儲值 10 次回數票約 €22",
-          "密集移動可評估 Navigo Découverte 週卡約 €31（週一～週日效期，需一張大頭照）",
+          "單程 Métro-Train-RER 票 €2.60（IDFM 2027）",
+          "公車／電車另買 Bus-Tram 票 €2.10（地鐵票不能通用）",
+          "Navigo Easy 卡（空卡 €2・不記名）可存單程票",
+          "10 次回數票：2027 官方價目表未列（出發前確認）",
+          "Navigo 週票全區 €33.40（週一～週日效期）",
+          "週票用 Navigo Découverte 卡 €5（需貼大頭照）",
+          "週票前一週週五起到當週週四可買",
           "本行程 2/3–2/13 橫跨兩個計價週，買前先試算",
           "以現場公告為準"
         ],
@@ -1797,12 +1801,13 @@ const TRIP_DATA = {
         name: "RER B（機場往返）", icon: "train",
         when: [ "第一天 CDG→市區（到 Denfert-Rochereau 轉 Metro 4 到蒙帕納斯）", "第十一天 市區→CDG（Denfert-Rochereau 上車，車程約 40–50 分）" ],
         ticket: [
-          "CDG 機場段單程約 €14（IDFM 2026 年公告價，2027 以官方為準；一般 t+ 票不含機場段）",
-          "Navigo 週卡全區版可直接搭",
+          "機場票單程 €14.90（IDFM 2027）",
+          "Métro-Train-RER 票不含機場段",
+          "Navigo 週票全區版可直接搭（含機場）",
           "以現場公告為準"
         ],
         hours: "約 04:50–23:50，清晨班距 10–20 分鐘",
-        tips: [ "購票認明「Paris–CDG」機場專用票", "去 T1 要在 Aéroport Charles de Gaulle 1 站下車，再搭免費 CDGVAL 接駁", "月台與車廂顧好行李", "第十一天清晨出發，前一晚先查首班車與週六班表" ],
+        tips: [ "購票認明「Paris Région ↔ Aéroports」機場票", "去 T1 要在 Aéroport Charles de Gaulle 1 站下車，再搭免費 CDGVAL 接駁", "月台與車廂顧好行李", "第十一天清晨出發，前一晚先查首班車與週六班表" ],
         images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/D%C3%A9part_d%27une_MI_79_du_RER_B_de_la_voie_43_de_la_gare_souterraine_de_Paris-Nord.jpg/960px-D%C3%A9part_d%27une_MI_79_du_RER_B_de_la_voie_43_de_la_gare_souterraine_de_Paris-Nord.jpg" ]
       },
       {
@@ -1844,7 +1849,7 @@ const TRIP_DATA = {
       {
         name: "市區公車（補充）", icon: "bus",
         when: "想邊移動邊看街景時替代 Metro",
-        ticket: [ "與 Metro 同票制（t+ 票、Navigo 皆可）", "上車由前門刷卡" ],
+        ticket: [ "Bus-Tram 票 €2.10（IDFM 2027）", "地鐵票不能搭公車", "Navigo 週票可搭", "上車由前門刷卡" ],
         hours: "大多 07:00–22:30，深夜另有 Noctilien 夜間巴士",
         tips: [ "72 路沿塞納河右岸行駛，沿途風景好", "尖峰時段會塞車，趕時間仍以 Metro 為主" ],
         images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Irisbus_Cit%C3%A9lis_12_8804_RATP%2C_ligne_92%2C_Paris.jpg/960px-Irisbus_Cit%C3%A9lis_12_8804_RATP%2C_ligne_92%2C_Paris.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Bus_RATP_Ligne_39_sur_Boulevard_des_Italiens_%C3%A0_Paris_%28juillet_2025%29.JPG/960px-Bus_RATP_Ligne_39_sur_Boulevard_des_Italiens_%C3%A0_Paris_%28juillet_2025%29.JPG" ]
