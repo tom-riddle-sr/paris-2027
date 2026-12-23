@@ -932,12 +932,13 @@ const TRIP_DATA = {
     {
       category: "要提前買的票",
       items: [
-        { name: "羅浮宮門票（2/10 上午場）", note: "官網預約指定時段；週二休館（2/10 為週三可入場）", deadline: "2027-01-20" },
+        { name: "羅浮宮門票（2/10 上午場）", note: "先等 2/5 免費場結果再買；官網預約指定時段；週二休館（2/10 為週三可入場）", deadline: "2027-02-04" },
         { name: "凡爾賽宮 Passport 票（2/7）", note: "含宮殿＋花園＋特里亞農；週一休館（2/7 為週日可入場，人多請早）", deadline: "2027-01-20" },
         { name: "奧賽博物館門票（2/5）", note: "官網預售免排隊；週一休館（2/5 為週五可入場）", deadline: "2027-01-25" },
         { name: "艾菲爾鐵塔登塔票（2/8）", note: "官網約提前 2 個月開賣，熱門時段秒殺", deadline: "2026-12-10" },
         { name: "聖禮拜堂門票（2/3 下午）", note: "時段票，建議訂 13:45 前後場次；與巴黎古監獄有聯票可比價", deadline: "2027-01-25" },
-        { id: "ballet-jeunes-0121", name: "1/21 台灣 19:00 搶芭蕾青年票（2 張）", note: "2/11《Correspondances nocturnes》青年場（先在 operadeparis.fr 註冊帳號）", deadline: "2027-01-21" }
+        { id: "ballet-jeunes-0121", name: "1/21 台灣 19:00 搶芭蕾青年票（2 張）", note: "2/11《Correspondances nocturnes》青年場（先在 operadeparis.fr 註冊帳號）", deadline: "2027-01-21" },
+        { id: "louvre-nocturne-0205", name: "1/25 起搶羅浮宮 2/5 免費夜場（2 張）", note: "搶票：https://ticket.louvre.fr/nocturne-gratuite", deadline: "2027-02-04" }
       ]
     },
     {
@@ -1107,7 +1108,7 @@ const TRIP_DATA = {
     },
     {
       date: "2027-02-05",
-      theme: "7→6區｜奧賽＋聖日耳曼（建議 09:00 出發）",
+      theme: "7→6→1區｜奧賽＋聖日耳曼＋羅浮宮夜場（建議 09:00 出發）",
       spots: [
         {
           name: "奧賽博物館",
@@ -1160,7 +1161,38 @@ const TRIP_DATA = {
           notice: {
             ticket: "免門票",
             hours: "店家大多 10:00–19:00",
-            tips: [ "回程：Metro／步行" ]
+            tips: [ "下一站：步行過藝術橋 → 羅浮宮（17:30 出發）" ]
+          }
+        },
+        {
+          name: "羅浮宮免費夜場",
+          url: "https://www.louvre.fr/",
+          mapQuery: "Musée du Louvre Paris",
+          stay: "18:00–20:30",
+          coords: [48.8606, 2.3376],
+          images: [ "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Louvre_Courtyard%2C_Looking_West.jpg/960px-Louvre_Courtyard%2C_Looking_West.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/960px-Louvre_Museum_Wikimedia_Commons.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Cour_Napol%C3%A9on_at_night_-_Louvre.jpg/960px-Cour_Napol%C3%A9on_at_night_-_Louvre.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Grande_Galerie%2C_Louvre_Museum%2C_25_September_2019_01.jpg/960px-Grande_Galerie%2C_Louvre_Museum%2C_25_September_2019_01.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Victoire_de_Samothrace_-_Musee_du_Louvre_-_20190812.jpg/960px-Victoire_de_Samothrace_-_Musee_du_Louvre_-_20190812.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Mona_Lisa.jpg/960px-Mona_Lisa.jpg" ],
+          intro: [
+            "每月第一個週五的免費晚間場",
+            "要先線上搶預約"
+          ],
+          notice: {
+            ticket: "免費（需預約）",
+            hours: "18:00 起（21:00 閉館）",
+            tips: [
+              "17:30 從聖日耳曼步行走藝術橋（約 15–20 分鐘）",
+              "人多（18:00 前到）",
+              "每月第一個週五 18:00 後免費（7、8 月除外）",
+              "一定要線上預約（每人一張）",
+              "記名（不可轉讓或改期）",
+              "時段只在前幾天上架（官方沒公布確切時間）",
+              "1/25 起每天看",
+              "搶票：https://ticket.louvre.fr/nocturne-gratuite",
+              "最晚 20:00 入場",
+              "20:30 清場（21:00 閉館）",
+              "路線：勝利女神 → 蒙娜麗莎 → 阿波羅廳 → 米羅維納斯",
+              "路線是我們自排（非官方）",
+              "回程：Metro 1 轉 4 號線回蒙帕納斯"
+            ]
           }
         }
       ]
@@ -1436,7 +1468,7 @@ const TRIP_DATA = {
             ticket: "需門票約 €22，務必官網預約時段；週二休館（2/10 為週三正常開放），以官網為準",
             hours: "09:00–18:00，週三、五延長至 21:00（最晚入場 20:00，其他日最後入場 17:00）；2/10 為週三，適用延長開放（查證來源）",
             openDays: "週二休館（1/1、5/1、12/25 亦公休）",
-            tips: [ "交通：飯店 → Metro → Palais Royal–Musée du Louvre", "從 Carrousel 商場入口進場排隊較短" ]
+            tips: [ "交通：飯店 → Metro → Palais Royal–Musée du Louvre", "從 Carrousel 商場入口進場排隊較短", "備案：2/5 免費夜場搶到就取消這天的羅浮宮付費票" ]
           }
         },
         {
@@ -1902,6 +1934,8 @@ const TRIP_DATA = {
   const ic = (name, cls) =>
     '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
   /* 依提醒文字挑 icon（交通/步行/一般提醒） */
+  /* 已 esc 過的文字：https 網址轉連結 */
+  const linkify = h => h.replace(/https:\/\/[\w\-.~\/?#=%+]+/g, u => '<a href="' + u + '" target="_blank" rel="noopener" style="overflow-wrap:anywhere">' + u + '</a>');
   const tipIcon = t =>
     /Metro|RER|地鐵|纜車|計程車|Roissybus|機場|交通：|回程：/.test(t) ? 'train'
     : /步行/.test(t) ? 'walk' : 'alert';
@@ -2680,7 +2714,7 @@ const TRIP_DATA = {
       + '<input type="checkbox"' + (it.done ? ' checked' : '') + (ro ? ' disabled' : '') + '>'
       + '<span class="txt"><span class="name">' + esc(it.name) + '</span>'
       + (it.deadline ? '<span class="deadline">截止 ' + fmtDl(it.deadline) + '</span>' : '')
-      + (it.note ? '<br><span class="muted">' + esc(it.note) + '</span>' : '')
+      + (it.note ? '<br><span class="muted">' + linkify(esc(it.note)) + '</span>' : '')
       + '</span>'
       + (!it.isDefault && !ro ? '<button type="button" class="row-act del prep-del" data-del="' + esc(it.id) + '" title="刪除自訂提醒">' + ic("trash", "sm") + '</button>' : '')
       + '</label>';
@@ -2962,7 +2996,7 @@ const TRIP_DATA = {
         + (s.notice.tips || []).map(t => {
             const ti = tipIcon(t);
             const tc = ti === "alert" ? "ic-terra" : ti === "walk" ? "ic-sage" : "ic-blue";
-            return '<li>' + ic(ti, "sm " + tc) + '<span>' + esc(t) + '</span></li>';
+            return '<li>' + ic(ti, "sm " + tc) + '<span>' + linkify(esc(t)) + '</span></li>';
           }).join('')
         + (mapsUrl && s.url
           ? '<li>' + ic("extlink", "sm ic-blue") + '<span><a href="' + esc(s.url) + '" target="_blank" rel="noopener">官網 ↗</a></span></li>'
